@@ -17,6 +17,7 @@
         ['Dashboard','dashboard'], ['Pesanan','orders.index'], ['Pelanggan','customers.index'],
         ['Akun Admin','staff.index'], ['Pengeluaran','expenses.index'], ['Laporan Keuangan','reports.index'],
         ['Rekap Pembayaran','cashier.recap'], ['Tampilan Website','cms.settings'],
+        ['Keuangan','fin.accounts'],
     ],
     'admin' => [
         ['Dashboard','dashboard'], ['Buat Pesanan','orders.create'], ['Pesanan & Pembayaran','orders.index'],
@@ -24,6 +25,7 @@
         ['Akun Kasir','staff.index'], ['Pertanyaan','inquiries.index'], ['Tampilan Website','cms.settings'],
     ],
     'kasir' => [['Dashboard','dashboard'], ['Pembayaran','orders.index'], ['Rekap Pembayaran','cashier.recap']],
+    'fin.accounts'  => request()->routeIs('fin.*'),
     default => [
         ['Akun Saya','portal.index'],
         ['Pesanan Saya','portal.orders'],
