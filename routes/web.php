@@ -1,5 +1,3 @@
-
-
 <?php
 
 use App\Http\Controllers\CashierController;
@@ -11,11 +9,6 @@ use App\Http\Controllers\CmsSettingController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExpenseController;
-use App\Http\Controllers\FinAccountController;
-use App\Http\Controllers\FinAssetController;
-use App\Http\Controllers\FinReportController;
-use App\Http\Controllers\FinSetupController;
-use App\Http\Controllers\FinTransactionController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
@@ -26,6 +19,9 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\StaffController;
 use Illuminate\Support\Facades\Route;
+
+
+
 
 // ---------- PUBLIK ----------
 Route::get('/', [PublicController::class, 'home'])->name('home');
@@ -67,10 +63,10 @@ Route::middleware('auth')->group(function () {
     // OWNER + ADMIN
     Route::middleware('role:owner,admin')->group(function () {
         Route::get('/staff', [StaffController::class, 'index'])->name('staff.index');
-        Route::post('/staff', [StaffController::class, 'store'])->name('staff.store');
-        Route::put('/staff/{user}', [StaffController::class, 'update'])->whereNumber('user')->name('staff.update');
-        Route::patch('/staff/{user}', [StaffController::class, 'toggle'])->whereNumber('user')->name('staff.toggle');
-        Route::delete('/staff/{user}', [StaffController::class, 'destroy'])->whereNumber('user')->name('staff.destroy');
+Route::post('/staff', [StaffController::class, 'store'])->name('staff.store');
+Route::put('/staff/{user}', [StaffController::class, 'update'])->whereNumber('user')->name('staff.update');
+Route::patch('/staff/{user}', [StaffController::class, 'toggle'])->whereNumber('user')->name('staff.toggle');
+Route::delete('/staff/{user}', [StaffController::class, 'destroy'])->whereNumber('user')->name('staff.destroy');
 
         Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
 
@@ -82,33 +78,33 @@ Route::middleware('auth')->group(function () {
             Route::resource('features', CmsFeatureController::class)->only(['index', 'store', 'update', 'destroy']);
             Route::resource('gallery', CmsGalleryController::class)->only(['index', 'store', 'update', 'destroy']);
             Route::resource('faqs', CmsFaqController::class)->only(['index', 'store', 'update', 'destroy']);
+
+            Route::prefix('keuangan')->name('fin.')->group(function () {
+    Route::get('/', [FinAccountController::class, 'index'])->name('accounts');
+    Route::post('/akun', [FinAccountController::class, 'store'])->name('accounts.store');
+    Route::delete('/akun/{account}', [FinAccountController::class, 'destroy'])->whereNumber('account')->name('accounts.destroy');
+
+    Route::get('/setup', [FinSetupController::class, 'index'])->name('setup');
+    Route::post('/setup/kategori', [FinSetupController::class, 'storeCategory'])->name('setup.category');
+    Route::post('/setup/sub', [FinSetupController::class, 'storeSub'])->name('setup.sub');
+    Route::put('/setup/sub/{sub}', [FinSetupController::class, 'updateSub'])->whereNumber('sub')->name('setup.sub.update');
+    Route::delete('/setup/sub/{sub}', [FinSetupController::class, 'destroySub'])->whereNumber('sub')->name('setup.sub.destroy');
+
+    Route::get('/transaksi', [FinTransactionController::class, 'index'])->name('tx');
+    Route::post('/transaksi', [FinTransactionController::class, 'store'])->name('tx.store');
+    Route::delete('/transaksi/{tx}', [FinTransactionController::class, 'destroy'])->whereNumber('tx')->name('tx.destroy');
+    Route::post('/transfer', [FinTransactionController::class, 'storeTransfer'])->name('transfer.store');
+    Route::delete('/transfer/{transfer}', [FinTransactionController::class, 'destroyTransfer'])->whereNumber('transfer')->name('transfer.destroy');
+
+    Route::get('/aset', [FinAssetController::class, 'index'])->name('assets');
+    Route::post('/aset', [FinAssetController::class, 'store'])->name('assets.store');
+    Route::delete('/aset/{asset}', [FinAssetController::class, 'destroy'])->whereNumber('asset')->name('assets.destroy');
+
+    Route::get('/ringkasan', [FinReportController::class, 'summary'])->name('summary');
+    Route::get('/tahunan', [FinReportController::class, 'yearly'])->name('yearly');
+});
         });
 
-        // KEUANGAN (keluar dari prefix cms supaya nama route-nya fin.*)
-        Route::prefix('keuangan')->name('fin.')->group(function () {
-            Route::get('/', [FinAccountController::class, 'index'])->name('accounts');
-            Route::post('/akun', [FinAccountController::class, 'store'])->name('accounts.store');
-            Route::delete('/akun/{account}', [FinAccountController::class, 'destroy'])->whereNumber('account')->name('accounts.destroy');
-
-            Route::get('/setup', [FinSetupController::class, 'index'])->name('setup');
-            Route::post('/setup/kategori', [FinSetupController::class, 'storeCategory'])->name('setup.category');
-            Route::post('/setup/sub', [FinSetupController::class, 'storeSub'])->name('setup.sub');
-            Route::put('/setup/sub/{sub}', [FinSetupController::class, 'updateSub'])->whereNumber('sub')->name('setup.sub.update');
-            Route::delete('/setup/sub/{sub}', [FinSetupController::class, 'destroySub'])->whereNumber('sub')->name('setup.sub.destroy');
-
-            Route::get('/transaksi', [FinTransactionController::class, 'index'])->name('tx');
-            Route::post('/transaksi', [FinTransactionController::class, 'store'])->name('tx.store');
-            Route::delete('/transaksi/{tx}', [FinTransactionController::class, 'destroy'])->whereNumber('tx')->name('tx.destroy');
-            Route::post('/transfer', [FinTransactionController::class, 'storeTransfer'])->name('transfer.store');
-            Route::delete('/transfer/{transfer}', [FinTransactionController::class, 'destroyTransfer'])->whereNumber('transfer')->name('transfer.destroy');
-
-            Route::get('/aset', [FinAssetController::class, 'index'])->name('assets');
-            Route::post('/aset', [FinAssetController::class, 'store'])->name('assets.store');
-            Route::delete('/aset/{asset}', [FinAssetController::class, 'destroy'])->whereNumber('asset')->name('assets.destroy');
-
-            Route::get('/ringkasan', [FinReportController::class, 'summary'])->name('summary');
-            Route::get('/tahunan', [FinReportController::class, 'yearly'])->name('yearly');
-        });
     });
 
     // ADMIN
